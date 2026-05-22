@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Корзина</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="header">
+
+    <div class="logo">
+
+        Корзина
+
+    </div>
+
+    <div class="sale">
+
+        {{ cart_items|length }} товаров
+
+    </div>
+
+</div>
+
+<div class="products">
+
+    {% for item in cart_items %}
+
+    <div class="card">
+
+        <img src="{{ item.image }}">
+
+        <div class="card-content">
+
+            <h2>
+
+                {{ item.name }}
+
+            </h2>
+
+            <div class="price">
+
+                ${{ item.price }}
+
+            </div>
+
+            <div class="quantity-box">
+
+                <a href="/decrease/{{ item.id }}">
+
+                    <button class="minus-btn">
+
+                        -
+
+                    </button>
+
+                </a>
+
+                <div class="quantity-number">
+
+                    {{ item.quantity }}
+
+                </div>
+
+                <a href="/increase/{{ item.id }}">
+
+                    <button class="plus-btn">
+
+                        +
+
+                    </button>
+
+                </a>
+
+            </div>
+
+            <div class="item-total">
+
+                Сумма:
+                ${{ item.item_total }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="total-box">
+
+    Общая сумма:
+    ${{ total }}
+
+</div>
+
+<nav class="bottom-nav">
+
+    <a href="/">
+
+        Главная
+
+    </a>
+
+    <a href="/catalog">
+
+        Каталог
+
+    </a>
+
+    <a href="/cart" class="active-nav">
+
+        Корзина
+
+    </a>
+
+    <a href="/profile">
+
+        Профиль
+
+    </a>
+
+</nav>
+
+</body>
+</html>

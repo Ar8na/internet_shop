@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>SummerShop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="header">
+
+    <div class="logo">
+        SummerShop
+    </div>
+
+    <div class="sale">
+        Скидки до 30%
+    </div>
+
+</div>
+
+<div class="products">
+
+    {% for product in products %}
+
+    <div class="card">
+
+        <img src="{{ product.image }}">
+
+        <div class="card-content">
+
+            <h2>{{ product.name }}</h2>
+
+            <div class="price">
+
+                ${{ product.price }}
+
+            </div>
+
+            <a href="/add_to_cart/{{ product.id }}">
+
+                <button>
+
+                    Купить
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<nav class="bottom-nav">
+
+    <a href="/" class="active-nav">
+
+        Главная
+
+    </a>
+
+    <a href="/catalog">
+
+        Каталог
+
+    </a>
+
+    <a href="/cart">
+
+        Корзина
+
+    </a>
+
+    <a href="/profile">
+
+        Профиль
+
+    </a>
+
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Каталог</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="header">
+
+    <div class="logo">
+        Каталог
+    </div>
+
+    <div class="sale">
+        Категории
+    </div>
+
+</div>
+
+<div class="catalog-grid">
+
+    {% for category in categories %}
+
+    <div class="catalog-card">
+
+        <img src="{{ category.image }}">
+
+        <div class="catalog-name">
+
+            {{ category.name }}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<nav class="bottom-nav">
+
+    <a href="/">
+
+        Главная
+
+    </a>
+
+    <a href="/catalog" class="active-nav">
+
+        Каталог
+
+    </a>
+
+    <a href="/cart">
+
+        Корзина
+
+    </a>
+
+    <a href="/profile">
+
+        Профиль
+
+    </a>
+
+</nav>
+
+</body>
+</html>
